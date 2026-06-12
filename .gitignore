@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+carla-env/
+temp_media/
+node_modules/
+dist/
+.env
