@@ -7,7 +7,7 @@ def download_file(url, dest_path):
     print(f"Downloading CARLA from {url}...")
     print(f"Saving to {dest_path}...")
     
-    # Custom opener to set a standard User-Agent for SourceForge
+    
     opener = urllib.request.build_opener()
     opener.addheaders = [('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)')]
     urllib.request.install_opener(opener)
@@ -16,7 +16,7 @@ def download_file(url, dest_path):
         response = urllib.request.urlopen(url)
         total_size = int(response.info().get('Content-Length', 0))
         
-        block_size = 1024 * 1024  # 1 MB
+        block_size = 1024 * 1024  
         downloaded = 0
         
         with open(dest_path, 'wb') as f:
@@ -64,16 +64,16 @@ def main():
     zip_path = os.path.join(dest_dir, "CARLA_0.9.16.zip")
     extract_to = "D:\\CARLA_0.9.16"
     
-    # 1. Download
+    
     if not os.path.exists(zip_path):
         download_file(download_url, zip_path)
     else:
         print(f"Zip file already exists at {zip_path}, skipping download.")
         
-    # 2. Extract
+    
     extract_file(zip_path, extract_to)
     
-    # Clean up zip file to save disk space
+    
     print("Cleaning up temporary zip file...")
     try:
         os.remove(zip_path)
